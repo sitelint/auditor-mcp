@@ -8,6 +8,7 @@ import { closeBrowser } from './puppeteer/pool.js';
 import { createServer } from './server.js';
 import { loadConfig, parseCliArgs } from './config.js';
 import type { IAuditorMcpConfig } from './config.js';
+import { runInit } from './init.js';
 
 async function startSseServer(server: McpServer, config: IAuditorMcpConfig): Promise<void> {
   const validateHost = localhostHostValidation();
@@ -52,8 +53,16 @@ async function startSseServer(server: McpServer, config: IAuditorMcpConfig): Pro
 }
 
 async function main(): Promise<void> {
+  const cliArgs: string[] = process.argv.slice(2);
+
+  if (cliArgs[0] === 'init') {
+    await runInit();
+
+    return;
+  }
+
   const envConfig: IAuditorMcpConfig = await loadConfig();
-  const cliOverrides: Partial<IAuditorMcpConfig> = parseCliArgs(process.argv.slice(2));
+  const cliOverrides: Partial<IAuditorMcpConfig> = parseCliArgs(cliArgs);
   const config = { ...envConfig, ...cliOverrides };
 
   const server: McpServer = createServer(config);

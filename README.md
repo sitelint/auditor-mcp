@@ -108,13 +108,13 @@ Omit a parameter (or pass empty array) to skip that filter.
 
 SiteLint captures runtime issues from live pages — JS errors, failed network requests, console errors/warnings, failed resource loads, browser reports, and page-load thresholds. Each issue carries a **user events log** (clicks, scrolls, navigation) that reproduces the "steps to reproduce".
 
-### Tools
+### Tools and purpose
 
 | Tool | Purpose |
 | --- | --- |
 | `capture_page_issues` | Load a URL with Puppeteer, inject the auditor with collection enabled, wait, return captured issues inline. Works offline, no platform account needed. |
-| `list_issues` | List issues for a site token (paginated; supports `q`, `type`, `severity`, `url`, `since`, `until`, `sortBy`, `skip`, `limit`). |
-| `get_issue` | Full detail for one issue group: stack trace, user events log, network context. |
+| `list_issues` | List issues for a site token (paginated; supports `q`, `type`, `severity`, `url`, `since`, `until`, `sortBy`, `skip`, `limit`). Requires the platform connection. |
+| `get_issue` | Full detail for one issue group: stack trace, user events log, network context. Requires the platform connection. |
 
 ### Typical agent workflow
 
@@ -157,6 +157,67 @@ SiteLint captures runtime issues from live pages — JS errors, failed network r
 | `AUDITOR_HEADLESS` | `true` | Set `false` to see browser |
 | `AUDITOR_TRANSPORT` | `stdio` | `stdio` or `sse` |
 | `AUDITOR_PORT` | `3100` | Port for SSE transport |
+| `AUDITOR_PLATFORM_URL` | `https://platform.sitelint.com` | Base URL of the SiteLint platform; the API is served at `<url>/api/v1` (used by `list_issues` / `get_issue`) |
+| `AUDITOR_ACCESS_TOKEN` | unset | Platform access token (bearer) for `list_issues` / `get_issue` |
+| `AUDITOR_MCP_CONFIG` | unset | Explicit JSON config file path (replaces the default file locations) |
+
+### SiteLint platform connection
+
+The audit tools (`audit_url`, `audit_html`, `check_wcag_criterion`, `capture_page_issues`) work offline. The issue tools `list_issues` and `get_issue` read runtime issues from the SiteLint platform and therefore need a platform URL and an access token.
+
+- `AUDITOR_PLATFORM_URL` is the base URL of the platform deployment; the tools call `<url>/api/v1/issues/...`. It defaults to production (`https://platform.sitelint.com`); only change it when you target another deployment.
+- `AUDITOR_ACCESS_TOKEN` is the bearer token the platform API accepts for your user. Without it, `list_issues` / `get_issue` answer `No access or refresh token has been provided`.
+- The token is a secret: pass it through environment variables or the config file, never through a committed `args` array in a shared repository.
+
+Typical local setup for an MCP client:
+
+```json
+{
+  "mcpServers": {
+    "sitelint-auditor": {
+      "command": "npx",
+      "args": ["-y", "@sitelint/auditor-mcp"],
+      "env": {
+        "AUDITOR_PLATFORM_URL": "https://platform.sitelint.com",
+        "AUDITOR_ACCESS_TOKEN": "<your platform bearer token>"
+      }
+    }
+  }
+}
+```
+
+For opencode the key is `environment` instead of `env` (see [opencode](#opencode)).
+
+### Configuration file
+
+Instead of repeating environment variables in every MCP client, store them once in a JSON file:
+
+```bash
+npx @sitelint/auditor-mcp init
+```
+
+The `init` wizard asks for the platform URL, the access token (hidden input) and an optional browser path, then writes the user config file with `0600` permissions.
+
+File locations, in increasing precedence:
+
+| Path | Purpose |
+| --- | --- |
+| `~/.config/sitelint/auditor-mcp.json` (`$XDG_CONFIG_HOME`, `%APPDATA%` on Windows) | User-wide defaults shared by every MCP client |
+| `./auditor-mcp.config.json` | Per-project overrides (do not commit it if it contains a token) |
+| `$AUDITOR_MCP_CONFIG` | Explicit file that replaces both default locations |
+
+Example:
+
+```json
+{
+  "accessToken": "<your platform bearer token>",
+  "platformUrl": "https://platform.sitelint.com"
+}
+```
+
+Supported keys: `accessToken`, `browserPath`, `bundlePath`, `concurrency`, `headless`, `platformUrl`, `port`, `timeout`, `transport`. Unknown keys and values of the wrong type are ignored; invalid JSON stops startup with a clear error.
+
+Precedence for every option: **CLI flags > environment variables > project config file > user config file > built-in defaults**.
 
 ### SSE / HTTP transport
 
@@ -195,6 +256,10 @@ auditor-mcp --bundle ./custom-bundle.js --timeout 60000 --headless false
 | `--bundle <path>` | — |
 | `--transport <stdio \| sse>` | `AUDITOR_TRANSPORT` |
 | `--port <n>` | `AUDITOR_PORT` |
+| `--platform-url <url>` | `AUDITOR_PLATFORM_URL` |
+| `--access-token <token>` | `AUDITOR_ACCESS_TOKEN` |
+
+Run `auditor-mcp init` for interactive setup (see [Configuration file](#configuration-file)).
 
 ## Integration guides
 
@@ -212,6 +277,25 @@ Add to `~/.config/opencode/opencode.json`:
   }
 }
 ```
+
+Connected to the SiteLint platform (`list_issues` / `get_issue`):
+
+```json
+{
+  "mcp": {
+    "sitelint-auditor": {
+      "type": "local",
+      "command": ["npx", "-y", "@sitelint/auditor-mcp"],
+      "environment": {
+        "AUDITOR_PLATFORM_URL": "https://platform.sitelint.com",
+        "AUDITOR_ACCESS_TOKEN": "<your platform bearer token>"
+      }
+    }
+  }
+}
+```
+
+Or omit `environment` and put the same values in the config file (`auditor-mcp init`).
 
 For a local build:
 
@@ -252,7 +336,11 @@ Edit `claude_desktop_config.json`:
   "mcpServers": {
     "sitelint-auditor": {
       "command": "npx",
-      "args": ["-y", "@sitelint/auditor-mcp"]
+      "args": ["-y", "@sitelint/auditor-mcp"],
+      "env": {
+        "AUDITOR_PLATFORM_URL": "https://platform.sitelint.com",
+        "AUDITOR_ACCESS_TOKEN": "<your platform bearer token>"
+      }
     }
   }
 }
@@ -275,14 +363,14 @@ claude mcp add sitelint-auditor -- npx -y @sitelint/auditor-mcp
 
 ### Codex
 
-#### Plugin (recommended)
+#### Plugin (recommended for Codex)
 
 ```shell
 codex plugin marketplace add sitelint/auditor-mcp
 codex plugin add auditor-mcp@sitelint
 ```
 
-#### Manual
+#### Manual installation for Codex
 
 ```shell
 codex mcp add sitelint-auditor -- npx -y @sitelint/auditor-mcp
@@ -418,7 +506,7 @@ The flag is opt-in and defaults to `false`. Registration is feature-detected: br
   `sitelint_highlight_issue` to show the user what remains — all inside the user's tab.
 - **Assistive and browser-agent workflows** — the agent and the user share one context.
 
-### Requirements
+### Requirements for WebMCP
 
 - Chromium 146+ with WebMCP enabled (`chrome://flags/#enable-webmcp-testing` in preview builds;
   Chrome 150+ exposes the producer API on `document.modelContext`)

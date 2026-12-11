@@ -81,6 +81,7 @@ export function registerGetIssueTool(server: McpServer, config: IAuditorMcpConfi
           userEventsLog?: Array<{ category?: string; label?: string; occurredAt?: string; targetSelector?: string }>;
           details?: unknown;
           context?: { consoleTail?: Array<{ level?: string; message?: string; occurredAt?: string }> };
+          webrewindEvents?: unknown[];
         } | null;
 
         if (sampleIssue !== null) {
@@ -118,6 +119,10 @@ export function registerGetIssueTool(server: McpServer, config: IAuditorMcpConfi
             }
 
             lines.push('');
+          }
+
+          if (Array.isArray(sampleIssue.webrewindEvents) && sampleIssue.webrewindEvents.length > 0) {
+            lines.push(`### Session Replay: ${sampleIssue.webrewindEvents.length} webrewind events available in structuredContent`, '');
           }
         }
 

@@ -247,14 +247,44 @@
   "ai_prompt_answer_follow_up": {
     "value": "Answer follow-up"
   },
+  "ai_prompt_context_base": {
+    "value": "Context: %0 audit for \"%1\". Description: %2. Manual verification: %3. Rule ID: %4."
+  },
+  "ai_prompt_context_element_html": {
+    "value": "Element HTML: %0."
+  },
+  "ai_prompt_context_xpath": {
+    "value": "XPath: %0."
+  },
+  "ai_prompt_manual_verification_note": {
+    "value": "Also explain why this rule could not be evaluated automatically and requires manual verification."
+  },
   "ai_prompt_part_1": {
     "value": "Context: %0 audit for \"%1\". Description: %2. XPath: %3. Element HTML: %4. Manual verification: %5. Rule ID: %6."
   },
   "ai_prompt_part_2": {
     "value": "Explain this issue clearly and concisely to a non-technical user. Translate technical terms to visual descriptions. If manual verification is set as %0 then explain why rule could not be evaluated automatically and require manual verification."
   },
+  "ai_prompt_part_2_performance": {
+    "value": "Explain this performance issue clearly and concisely to a non-technical user. Describe how it affects page load speed, responsiveness, visual stability, or data usage in everyday terms."
+  },
+  "ai_prompt_part_2_security": {
+    "value": "Explain this security issue clearly and concisely to a non-technical stakeholder. Describe the risk in plain language, including what an attacker could exploit and how it affects users or data."
+  },
+  "ai_prompt_part_2_seo": {
+    "value": "Explain this SEO issue clearly and concisely to a non-technical user. Describe how it affects search engine visibility, search result appearance, or link previews when shared on social media."
+  },
   "ai_prompt_part_3": {
     "value": "If the referenced element does not exist in the source codebase you are working with, treat it as third-party code. In that case, do not suggest modifying third-party sources. Instead, provide the fix in a separate file — e.g., bug-fixes.css with a CSS override or bug-fixes.js with a small JavaScript snippet — loaded after the third-party code so it can still target and fix the element."
+  },
+  "ai_prompt_part_3_performance": {
+    "value": "Provide practical, production-ready optimizations (such as image or media sizing, lazy loading, CSS/font adjustments, JavaScript fixes, or server/HTTP configuration). If the bottleneck comes from third-party resources, suggest loading or configuration optimizations (e.g., deferring, lazy loading, or CDN/server settings) instead of adding extra override files."
+  },
+  "ai_prompt_part_3_security": {
+    "value": "Provide practical, production-ready remediation steps (such as HTTP security headers, server/CDN configuration, or hardened HTML/JavaScript code). If the issue comes from third-party code or external infrastructure, explain how to mitigate it via configuration (e.g., CSP, SRI, iframe sandboxing, or proxy/server headers) rather than client-side CSS/JS workarounds."
+  },
+  "ai_prompt_part_3_seo": {
+    "value": "Provide practical, production-ready fixes in server-rendered HTML, framework/CMS metadata settings, JSON-LD structured data, or HTTP headers. Avoid client-side CSS or JavaScript workarounds since search crawlers and social scrapers rely on initial HTML and headers."
   },
   "ai_status_processing_desc": {
     "value": "The browser is currently extracting and verifying the model data. The progress bar may pause briefly during this final phase. Please wait."
@@ -1360,11 +1390,11 @@
   "group_elements_name_attribute_title": {
     "value": "Related checkboxes or radio buttons should be grouped together."
   },
-  "h1_length_report_message_1": {
-    "value": "The first <code>H1</code> heading is having <code>%0</code> characters, but it should have at least <code>20</code> characters."
+  "h1_length_report1": {
+    "value": "The first <code>H1</code> heading has <code>%0</code> characters, but it should not exceed <code>%1</code> characters."
   },
   "h1_length_title": {
-    "value": "The length of the first heading H1 should be at least 20 characters."
+    "value": "The first H1 heading exceeds the recommended maximum length."
   },
   "h1_must_be_report_message": {
     "value": "Expected at least one heading <code>H1</code> element, but found none."
@@ -1657,6 +1687,9 @@
   "issues_export_json": {
     "value": "Export JSON"
   },
+  "issues_first_seen": {
+    "value": "First seen"
+  },
   "issues_hours_ago": {
     "value": "hours ago"
   },
@@ -1668,6 +1701,9 @@
   },
   "issues_select_issue_to_view_details": {
     "value": "Select an issue to view details"
+  },
+  "issues_session_replay": {
+    "value": "Session replay"
   },
   "issues_show_details": {
     "value": "Show details"
@@ -2896,11 +2932,35 @@
   "positive_tabindex_title": {
     "value": "Do not use positive tabindex."
   },
+  "prompt_issue_details_element": {
+    "value": "## Element HTML\n```html\n%0\n```"
+  },
+  "prompt_issue_details_footer_performance": {
+    "value": "## Task\n1. Explain why this is a performance bottleneck and its impact on load time, rendering, bandwidth, or Core Web Vitals (LCP, FCP, CLS, INP), citing relevant web performance standards or SiteLint Best Practices.\n2. Provide the concrete optimization — such as updated HTML/CSS/JS, asset resizing/format or lazy-loading changes, font-display rules, or server/CDN configuration (e.g., HTTP/2, caching, compression, MIME types).\n3. Note alternative optimization strategies and trade-offs (e.g., responsive srcset/sizes, modern formats like AVIF/WebP, preloading, or bundle/CSS trimming).\n4. If the affected asset or script comes from a third party or build pipeline outside this codebase, recommend integration-level optimizations (e.g., defer/async, lazy loading, self-hosting, CDN/server config) rather than adding extra client-side override scripts or stylesheets.\n5. If the SiteLint Auditor MCP server is available, validate the fix by navigating to the page URL and running a SiteLint audit after applying it.\n\nBe concise. Provide actionable, production-ready fixes that follow current web performance standards."
+  },
+  "prompt_issue_details_footer_security": {
+    "value": "## Task\n1. Explain the security vulnerability, potential attack vectors (e.g., XSS, clickjacking, MITM, data exposure), and impact (cite relevant OWASP guidelines, web security standards, or SiteLint Best Practices).\n2. Provide the exact remediation — such as secure HTTP response headers/server configuration, CSP directives, or hardened HTML/JavaScript code.\n3. Note defense-in-depth practices, safer alternatives, and any compatibility considerations (e.g., breaking third-party scripts, nonces/hashes, or browser support).\n4. If the issue originates from third-party scripts/embeds or server/CDN infrastructure outside the application source code, show how to mitigate it at the integration, header, or proxy/CDN layer (e.g., SRI, iframe sandbox, CSP restrictions, or server config) — do not mask security issues with client-side CSS/JS workarounds.\n5. If the SiteLint Auditor MCP server is available, validate the fix by navigating to the page URL and running a SiteLint audit after applying it.\n\nBe concise. Provide actionable, production-ready fixes that follow current web security standards."
+  },
+  "prompt_issue_details_footer_seo": {
+    "value": "## Task\n1. Explain why this is an SEO issue and its impact on search engine crawling, indexing, ranking signals, SERP snippets, rich results, or social link previews (cite relevant Google Search, Schema.org, or Open Graph guidelines, or SiteLint Best Practices).\n2. Provide the corrected HTML metadata, semantic markup, structured data (JSON-LD), URL/routing change, or HTTP header (e.g., X-Robots-Tag).\n3. Note SEO best practices, character/pixel limits, or schema/social-preview validation tips.\n4. Do not attempt to fix SEO metadata, headings, canonical links, or structured data via client-side CSS/JS override files (crawlers and social scrapers often do not execute them). Instead, apply the fix in server-rendered/static HTML, CMS/framework head configuration, or HTTP headers.\n5. If the SiteLint Auditor MCP server is available, validate the fix by navigating to the page URL and running a SiteLint audit after applying it.\n\nBe concise. Provide actionable, production-ready fixes that follow current search and web standards."
+  },
+  "prompt_issue_details_header": {
+    "value": "# %0 Issue - SiteLint Audit\n\n- **Audit Type:** %0\n- **Issue:** %1\n- **Description:** %2\n- **Page URL:** %3\n- **Rule ID:** %4"
+  },
   "prompt_rule_issues_details": {
     "value": "# %0 Issue - SiteLint Audit\n\n- **Audit Type:** %0\n- **Issue:** %1\n- **Total occurrences:** %2\n- **Page URL:** %3\n- **Rule ID:** %4"
   },
   "prompt_rule_issues_footer": {
     "value": "## Task\n1. Explain why this is an issue and its impact (cite relevant WCAG criteria or SiteLint Best Practices).\n2. Provide the corrected HTML/markup/code for each occurrence.\n3. Note alternative approaches or best practices.\n4. If any referenced element does not exist in the source codebase you are working with, treat it as third-party code and apply the fix in a separate file (e.g., bug-fixes.css for CSS overrides or bug-fixes.js for a code snippet) loaded after the third-party code.\n5. If the SiteLint Auditor MCP server is available, validate the fix by navigating to the page URL and running a SiteLint audit after applying it.\n\nBe concise. Provide actionable, production-ready fixes that follow current web standards."
+  },
+  "prompt_rule_issues_footer_performance": {
+    "value": "## Task\n1. Explain why this is a performance bottleneck and its impact on load time, rendering, bandwidth, or Core Web Vitals (LCP, FCP, CLS, INP), citing relevant web performance standards or SiteLint Best Practices.\n2. Provide the concrete optimization for each occurrence — such as updated HTML/CSS/JS, asset resizing/format or lazy-loading changes, font-display rules, or server/CDN configuration (e.g., HTTP/2, caching, compression, MIME types).\n3. Note alternative optimization strategies and trade-offs (e.g., responsive srcset/sizes, modern formats like AVIF/WebP, preloading, or bundle/CSS trimming).\n4. If any affected asset or script comes from a third party or build pipeline outside this codebase, recommend integration-level optimizations (e.g., defer/async, lazy loading, self-hosting, CDN/server config) rather than adding extra client-side override scripts or stylesheets.\n5. If the SiteLint Auditor MCP server is available, validate the fix by navigating to the page URL and running a SiteLint audit after applying it.\n\nBe concise. Provide actionable, production-ready fixes that follow current web performance standards."
+  },
+  "prompt_rule_issues_footer_security": {
+    "value": "## Task\n1. Explain the security vulnerability, potential attack vectors (e.g., XSS, clickjacking, MITM, data exposure), and impact (cite relevant OWASP guidelines, web security standards, or SiteLint Best Practices).\n2. Provide the exact remediation for each occurrence — such as secure HTTP response headers/server configuration, CSP directives, or hardened HTML/JavaScript code.\n3. Note defense-in-depth practices, safer alternatives, and any compatibility considerations (e.g., breaking third-party scripts, nonces/hashes, or browser support).\n4. If the issue originates from third-party scripts/embeds or server/CDN infrastructure outside the application source code, show how to mitigate it at the integration, header, or proxy/CDN layer (e.g., SRI, iframe sandbox, CSP restrictions, or server config) — do not mask security issues with client-side CSS/JS workarounds.\n5. If the SiteLint Auditor MCP server is available, validate the fix by navigating to the page URL and running a SiteLint audit after applying it.\n\nBe concise. Provide actionable, production-ready fixes that follow current web security standards."
+  },
+  "prompt_rule_issues_footer_seo": {
+    "value": "## Task\n1. Explain why this is an SEO issue and its impact on search engine crawling, indexing, ranking signals, SERP snippets, rich results, or social link previews (cite relevant Google Search, Schema.org, or Open Graph guidelines, or SiteLint Best Practices).\n2. Provide the corrected HTML metadata, semantic markup, structured data (JSON-LD), URL/routing change, or HTTP header (e.g., X-Robots-Tag) for each occurrence.\n3. Note SEO best practices, character/pixel limits, or schema/social-preview validation tips.\n4. Do not attempt to fix SEO metadata, headings, canonical links, or structured data via client-side CSS/JS override files (crawlers and social scrapers often do not execute them). Instead, apply the fix in server-rendered/static HTML, CMS/framework head configuration, or HTTP headers.\n5. If the SiteLint Auditor MCP server is available, validate the fix by navigating to the page URL and running a SiteLint audit after applying it.\n\nBe concise. Provide actionable, production-ready fixes that follow current search and web standards."
   },
   "prompt_with_all_issues_footer": {
     "value": "Review all issues and provide specific code fixes for each element listed."
@@ -3022,15 +3082,6 @@
   "run": {
     "value": "Run"
   },
-  "runtime_script_errors_report1": {
-    "value": "Runtime error detected on the page: %0."
-  },
-  "runtime_script_errors_report2": {
-    "value": "A cross-origin script reported an error, but the browser hides the details (%0)."
-  },
-  "runtime_script_errors_title": {
-    "value": "Uncaught runtime errors must be prevented."
-  },
   "same_target_anchor_text_more_than_once_message_1": {
     "value": "The anchor <code>a</code> text <code>%0</code> is used more than once (<code>%1</code> times) but should be unique on the page."
   },
@@ -3064,11 +3115,11 @@
   "section_audit_tools": {
     "value": "Audit tools"
   },
-  "section_issues": {
-    "value": "Issues"
-  },
   "section_pdf": {
     "value": "PDF"
+  },
+  "section_runtime_issues": {
+    "value": "Runtime issues"
   },
   "section_tools": {
     "value": "Tools"
