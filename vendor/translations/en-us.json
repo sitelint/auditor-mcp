@@ -3037,6 +3037,21 @@
   "report_metric": {
     "value": "Metric"
   },
+  "report_not_accepted": {
+    "value": "Report was not accepted: %0"
+  },
+  "report_not_accepted_api_token_invalid": {
+    "value": "Report was not accepted - the API token for this site is invalid. Please update it at platform.sitelint.com."
+  },
+  "report_not_accepted_api_token_stopped": {
+    "value": "Report was not accepted - the API token for this site has been stopped. Please enable it at platform.sitelint.com."
+  },
+  "report_not_accepted_rate_limited": {
+    "value": "Report was not accepted - too many requests. Please try again later."
+  },
+  "report_not_accepted_status": {
+    "value": "Report was not accepted (HTTP %0)."
+  },
   "report_rating": {
     "value": "Rating"
   },
