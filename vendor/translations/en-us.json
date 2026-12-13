@@ -1741,6 +1741,18 @@
   "keyboard_no_exception_title": {
     "value": "Verify full keyboard operation (no exception)"
   },
+  "keyboard_operable_interactive_elements_report1": {
+    "value": "The <code>%0</code> element has a pointer event handler (<code>%1</code>) but is not keyboard focusable. Add <code>tabindex=\"0\"</code> or use a native interactive element such as <code>button</code>."
+  },
+  "keyboard_operable_interactive_elements_report2": {
+    "value": "The <code>%0</code> element has a pointer event handler (<code>%1</code>) but no keyboard event handler was found. Verify that it can be activated with <kbd>Enter</kbd> and <kbd>Space</kbd>; otherwise add keyboard support or use a native <code>button</code>."
+  },
+  "keyboard_operable_interactive_elements_report3": {
+    "value": "The <code>%0</code> element has <code>role=\"%1\"</code> but is not keyboard focusable. Add <code>tabindex=\"0\"</code> or use a native interactive element."
+  },
+  "keyboard_operable_interactive_elements_title": {
+    "value": "Interactive elements must be keyboard operable"
+  },
   "label_duplicated_content_title_report_message": {
     "value": "This element has the same content as its <code>title</code> attribute. Consider removing <code>title</code> as some screen readers read both."
   },
@@ -2931,6 +2943,15 @@
   },
   "positive_tabindex_title": {
     "value": "Do not use positive tabindex."
+  },
+  "prefer_native_interactive_element_report1": {
+    "value": "The <code>%0</code> element is used as a link. Use a native <code>a</code> element with an <code>href</code> attribute instead. Native links provide keyboard support, focus management, and semantics out of the box."
+  },
+  "prefer_native_interactive_element_report2": {
+    "value": "The <code>%0</code> element is used as an interactive control. Prefer a native HTML element with equivalent semantics and behavior (for example <code>button</code> for actions, <code>a</code> with <code>href</code> for links, or <code>input</code>/<code>select</code>/<code>textarea</code> for form controls). Native elements provide keyboard support, focus management, and semantics out of the box."
+  },
+  "prefer_native_interactive_element_title": {
+    "value": "Prefer native interactive elements"
   },
   "prompt_issue_details_element": {
     "value": "## Element HTML\n```html\n%0\n```"
