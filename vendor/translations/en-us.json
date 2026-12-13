@@ -326,7 +326,7 @@
     "value": "You have defined an animation iteration count with <code>%0</code> value."
   },
   "animation_report_message_3": {
-    "value": "The element references an animated GIF image that loops indefinitely."
+    "value": "The element references an animated image that loops indefinitely."
   },
   "animation_title": {
     "value": "Animations should not loop indefinitely."
