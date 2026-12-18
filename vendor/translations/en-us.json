@@ -1240,6 +1240,9 @@
   "extension_options": {
     "value": "Options"
   },
+  "extension_options_link": {
+    "value": "extension options"
+  },
   "extension_version": {
     "value": "Extension version"
   },
@@ -1698,6 +1701,9 @@
   },
   "issues_minutes_ago": {
     "value": "minutes ago"
+  },
+  "issues_observability_disabled": {
+    "value": "Runtime issue collection is disabled. You can enable it by opening %0."
   },
   "issues_select_issue_to_view_details": {
     "value": "Select an issue to view details"
@@ -3123,6 +3129,18 @@
   },
   "same_target_anchor_text_more_than_once_title": {
     "value": "Don't use the same target anchor text more than once."
+  },
+  "save_progress_automatically": {
+    "value": "Save progress automatically"
+  },
+  "save_progress_automatically_hint": {
+    "value": "Learn more about saved progress"
+  },
+  "save_progress_automatically_title": {
+    "value": "When enabled, manual audit results are saved in your browser for each page URL, so you can leave the page and continue later. Saved progress for a URL is deleted automatically after 30 days."
+  },
+  "saved_progress_url": {
+    "value": "Saved page URL"
   },
   "scan_error_auditor_integrity": {
     "value": "SiteLint couldn't start the audit because part of the extension is damaged or out of date. Please remove the extension and install it again."
