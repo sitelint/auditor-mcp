@@ -7,12 +7,12 @@
     "url": "https://github.com/sitelint/auditor-mcp",
     "source": "github"
   },
-  "version": "1.0.55",
+  "version": "1.0.56",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@sitelint/auditor-mcp",
-      "version": "1.0.55",
+      "version": "1.0.56",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
