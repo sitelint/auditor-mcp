@@ -3068,10 +3068,10 @@
     "value": "Report was not accepted: %0"
   },
   "report_not_accepted_api_token_invalid": {
-    "value": "Report was not accepted - the API token for this site is invalid. Please update it at platform.sitelint.com."
+    "value": "Report was not accepted - the API token for this site is invalid. Please update it at %0."
   },
   "report_not_accepted_api_token_stopped": {
-    "value": "Report was not accepted - the API token for this site has been stopped. Please enable it at platform.sitelint.com."
+    "value": "Report was not accepted - the API token for this site has been stopped. Please enable it at %0."
   },
   "report_not_accepted_rate_limited": {
     "value": "Report was not accepted - too many requests. Please try again later."
