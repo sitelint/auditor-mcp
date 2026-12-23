@@ -2338,6 +2338,42 @@
   "open_sitelint_auditor": {
     "value": "Open SiteLint Auditor"
   },
+  "opengraph_best_practices_report1": {
+    "value": "Open Graph tag <code>%0</code> has %1 characters. Keep <code>og:title</code> between %2 and %3 characters and front-load the product name."
+  },
+  "opengraph_best_practices_report10": {
+    "value": "Open Graph tag <code>%0</code> has the value <code>%1</code>, which differs from the page title <code>%2</code>. Keep <code>og:title</code> identical to the page title."
+  },
+  "opengraph_best_practices_report11": {
+    "value": "Open Graph tag <code>%0</code> has the value <code>%1</code>, which differs from the page description <code>%2</code>. Keep <code>og:description</code> identical to the meta description."
+  },
+  "opengraph_best_practices_report2": {
+    "value": "Open Graph tag <code>%0</code> has %1 characters. Keep <code>og:description</code> between %2 and %3 characters."
+  },
+  "opengraph_best_practices_report3": {
+    "value": "Open Graph tag <code>%0</code> contains HTML markup. <code>og:description</code> should be plain text, without HTML."
+  },
+  "opengraph_best_practices_report4": {
+    "value": "Open Graph tag <code>%0</code> has the value <code>%1</code>. Use an absolute HTTPS URL for <code>og:image</code>."
+  },
+  "opengraph_best_practices_report5": {
+    "value": "The <code>og:image</code> tag is missing the recommended properties <code>%0</code>. Provide alternative text, width and height so crawlers can render previews correctly."
+  },
+  "opengraph_best_practices_report6": {
+    "value": "The <code>og:image</code> is declared as %0×%1 px. Use a 1200×630 px image for the best previews."
+  },
+  "opengraph_best_practices_report7": {
+    "value": "The <code>og:image</code> has an aspect ratio of %0:1. Use a 1.91:1 image."
+  },
+  "opengraph_best_practices_report8": {
+    "value": "Open Graph tag <code>%0</code> contains tracking parameters <code>%1</code>. Use the canonical URL without tracking parameters in <code>og:url</code>."
+  },
+  "opengraph_best_practices_report9": {
+    "value": "The page declares <code>og:type</code> %0 times. Declare exactly one <code>og:type</code>."
+  },
+  "opengraph_best_practices_title": {
+    "value": "Open Graph tags do not follow best practices"
+  },
   "opengraph_malformed_report1": {
     "value": "Open Graph tag <code>%0</code> has no content. Remove the tag or provide a value."
   },
