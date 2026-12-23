@@ -4111,6 +4111,24 @@
   "wcag_standards_compliance_checklist": {
     "value": "WCAG Standards Compliance Checklist"
   },
+  "webmcp_schema_validity_report1": {
+    "value": "The form is missing the <code>toolname</code> attribute. Provide it together with <code>tooldescription</code> so AI agents can identify the WebMCP tool."
+  },
+  "webmcp_schema_validity_report2": {
+    "value": "The form is missing the <code>tooldescription</code> attribute. Provide it together with <code>toolname</code> so AI agents know when to use the WebMCP tool."
+  },
+  "webmcp_schema_validity_report3": {
+    "value": "A required form field is missing the <code>name</code> attribute. Add it so the parameter can be included in the WebMCP tool schema."
+  },
+  "webmcp_schema_validity_report4": {
+    "value": "An optional form field is missing the <code>name</code> attribute. Add it so the parameter can be included in the WebMCP tool schema."
+  },
+  "webmcp_schema_validity_report5": {
+    "value": "The form field <code>%0</code> has no description. Add a <code>toolparamdescription</code> attribute or an associated <code>&lt;label&gt;</code> so AI agents understand the expected value."
+  },
+  "webmcp_schema_validity_title": {
+    "value": "WebMCP tool schema is incomplete"
+  },
   "x_content_type_options_report_message_1": {
     "value": "The X-Content-Type-Options HTTP response header is missing. Configure the server to send it with the value <code>nosniff</code> to prevent MIME type sniffing."
   },
