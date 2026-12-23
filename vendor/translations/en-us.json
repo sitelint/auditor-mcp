@@ -412,6 +412,12 @@
   "aria_role_tool": {
     "value": "Aria and role"
   },
+  "assertive_live_region_not_atomic_report1": {
+    "value": "The assertive live region is missing <code>aria-atomic=\"true\"</code>, so only the changed part of the content may be announced."
+  },
+  "assertive_live_region_not_atomic_title": {
+    "value": "Assertive live regions should be atomic."
+  },
   "audio_control_manual_check": {
     "value": "If audio or video plays automatically for more than 3 seconds, verify there is a mechanism to pause, stop, or control the volume independently from the system volume."
   },
@@ -1417,6 +1423,12 @@
   "heading_semantics_incorrect_title": {
     "value": "Heading semantics are incorrect."
   },
+  "heading_without_content_report1": {
+    "value": "There is no content between the heading <code>%0</code> and the next heading of the same or higher level."
+  },
+  "heading_without_content_title": {
+    "value": "Headings should be followed by content."
+  },
   "headings_hierarchy": {
     "value": "Headings hierarchy"
   },
@@ -1509,6 +1521,12 @@
   },
   "identify_purpose_title": {
     "value": "Verify identify purpose"
+  },
+  "iframe_same_name_same_resource_report1": {
+    "value": "Multiple <code>iframe</code> elements share the same accessible name <code>%0</code> but embed different resources. Verify that the embedded content is equivalent."
+  },
+  "iframe_same_name_same_resource_title": {
+    "value": "Iframes with the same name should embed the same or equivalent resources."
   },
   "iframe_sandbox_report1": {
     "value": "The <code>iframe</code> element loads cross-origin content (%0) without the <code>sandbox</code> attribute. Sandboxing restricts what the embedded content can do, for example run scripts or submit forms. Add a <code>sandbox</code> attribute with the minimum required permissions."
@@ -1789,6 +1807,18 @@
   "landmark_elements_tool": {
     "value": "Landmarks"
   },
+  "landmark_role_name_unique_report1": {
+    "value": "Some <code>%0</code> landmarks have the same name <code>%1</code>. Landmarks with the same role must have unique names."
+  },
+  "landmark_role_name_unique_title": {
+    "value": "Landmarks with the same role must have unique names."
+  },
+  "landmark_same_name_equivalent_content_report1": {
+    "value": "The <code>%0</code> landmarks named <code>%1</code> should have the same or equivalent content. Verify each landmark's content."
+  },
+  "landmark_same_name_equivalent_content_title": {
+    "value": "Landmarks with the same role and name should have equivalent content."
+  },
   "landmarks_none_report_message": {
     "value": "Page have no landmarks defined. Landmarks are used to help users navigate the page more easily, especially for those using assistive technologies."
   },
@@ -2001,6 +2031,12 @@
   },
   "media_alternative_prerecorded_title": {
     "value": "Verify media alternative (prerecorded)"
+  },
+  "menuitem_accessible_name_report1": {
+    "value": "The element with role <code>menuitem</code> does not have an accessible name."
+  },
+  "menuitem_accessible_name_title": {
+    "value": "Menuitem elements must have an accessible name."
   },
   "message_error": {
     "value": "Error!"
@@ -2959,6 +2995,15 @@
   "prefer_native_interactive_element_title": {
     "value": "Prefer native interactive elements"
   },
+  "preformatted_text_semantics_report1": {
+    "value": "The <code>pre</code> element is not visible and is not hidden from assistive technologies."
+  },
+  "preformatted_text_semantics_report2": {
+    "value": "The text in the <code>pre</code> element should be inside <code>code</code>, <code>kbd</code> or <code>samp</code>, or the element should be inside a <code>figure</code>."
+  },
+  "preformatted_text_semantics_title": {
+    "value": "Preformatted text should be marked up as code or figure."
+  },
   "prompt_issue_details_element": {
     "value": "## Element HTML\n```html\n%0\n```"
   },
@@ -3403,6 +3448,12 @@
   "success_sent_feedback": {
     "value": "Feedback sent"
   },
+  "summary_accessible_name_report1": {
+    "value": "The <code>summary</code> element does not have an accessible name."
+  },
+  "summary_accessible_name_title": {
+    "value": "The summary element must have an accessible name."
+  },
   "svg_incorrect_size_unit_report_message_1": {
     "value": "Unsupported unit value <code>%0</code> for <code>height</code> and <code>%0</code> for <code>width</code> attribute."
   },
@@ -3598,6 +3649,12 @@
   "text_color_convey_information_title": {
     "value": "Information conveyed by color must also be available in text."
   },
+  "text_in_landmark_report1": {
+    "value": "The text <code>%0</code> is not included in a landmark region, a dialog or the first focusable element."
+  },
+  "text_in_landmark_title": {
+    "value": "All page text should be included in a landmark, a dialog or the first focusable element."
+  },
   "text_spacing_manual_check": {
     "value": "Verify that no loss of content or functionality occurs when the user forces custom settings for line height, letter spacing, or paragraph spacing."
   },
@@ -3744,6 +3801,12 @@
   },
   "unclear_page_title_title": {
     "value": "The TITLE element should clearly describe the content or purpose of the page."
+  },
+  "undefined_aria_attribute_report1": {
+    "value": "The attribute <code>%0</code> is not a defined ARIA attribute."
+  },
+  "undefined_aria_attribute_title": {
+    "value": "ARIA attributes must be defined in the ARIA specification."
   },
   "unknown": {
     "value": "Unknown"
