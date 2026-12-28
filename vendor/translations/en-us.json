@@ -562,6 +562,171 @@
   "captions_prerecorded_title": {
     "value": "Prerecorded video must have synchronized captions."
   },
+  "category_accordion": {
+    "value": "Accordion"
+  },
+  "category_aesthetic_and_minimalist_design": {
+    "value": "Aesthetic and Minimalist Design"
+  },
+  "category_animation": {
+    "value": "Animation"
+  },
+  "category_audio": {
+    "value": "Audio"
+  },
+  "category_authentication": {
+    "value": "Authentication"
+  },
+  "category_button": {
+    "value": "Button"
+  },
+  "category_captcha": {
+    "value": "CAPTCHA"
+  },
+  "category_carousel": {
+    "value": "Carousel"
+  },
+  "category_code_compliance": {
+    "value": "Code Compliance"
+  },
+  "category_combobox": {
+    "value": "Combobox"
+  },
+  "category_consistency_and_standards": {
+    "value": "Consistency and Standards"
+  },
+  "category_contrast_and_color": {
+    "value": "Contrast and Color"
+  },
+  "category_data_tables": {
+    "value": "Data Tables"
+  },
+  "category_dialog_modal": {
+    "value": "Dialog/Modal"
+  },
+  "category_dictation": {
+    "value": "Dictation"
+  },
+  "category_error_prevention": {
+    "value": "Error Prevention"
+  },
+  "category_error_recovery": {
+    "value": "Error Recovery"
+  },
+  "category_flashcards": {
+    "value": "Flashcards"
+  },
+  "category_flexibility_and_efficiency_of_use": {
+    "value": "Flexibility and Efficiency of Use"
+  },
+  "category_flicker_and_seizures": {
+    "value": "Flicker and Seizures"
+  },
+  "category_focus": {
+    "value": "Focus"
+  },
+  "category_font": {
+    "value": "Font"
+  },
+  "category_forms": {
+    "value": "Forms"
+  },
+  "category_gallery": {
+    "value": "Gallery"
+  },
+  "category_gestures": {
+    "value": "Gestures"
+  },
+  "category_help_and_documentation": {
+    "value": "Help and Documentation"
+  },
+  "category_icons_and_symbols": {
+    "value": "Icons and Symbols"
+  },
+  "category_images_and_graphics": {
+    "value": "Images and Graphics"
+  },
+  "category_keyboard": {
+    "value": "Keyboard"
+  },
+  "category_labels": {
+    "value": "Labels"
+  },
+  "category_landmarks": {
+    "value": "Landmarks"
+  },
+  "category_language": {
+    "value": "Language"
+  },
+  "category_links": {
+    "value": "Links"
+  },
+  "category_logo": {
+    "value": "Logo"
+  },
+  "category_match_between_system_and_real_world": {
+    "value": "Match Between System and Real World"
+  },
+  "category_menu_dropdown": {
+    "value": "Menu/Dropdown"
+  },
+  "category_multimedia": {
+    "value": "Multimedia"
+  },
+  "category_navigation": {
+    "value": "Navigation"
+  },
+  "category_page_structure": {
+    "value": "Page Structure"
+  },
+  "category_predictability": {
+    "value": "Predictability"
+  },
+  "category_recognition_rather_than_recall": {
+    "value": "Recognition Rather Than Recall"
+  },
+  "category_responsive_design": {
+    "value": "Responsive Design"
+  },
+  "category_status_messages": {
+    "value": "Status Messages"
+  },
+  "category_structure_and_semantics": {
+    "value": "Structure and Semantics"
+  },
+  "category_tabs": {
+    "value": "Tabs"
+  },
+  "category_time": {
+    "value": "Time"
+  },
+  "category_time_and_animation": {
+    "value": "Time and Animation"
+  },
+  "category_tooltip": {
+    "value": "Tooltip"
+  },
+  "category_touch": {
+    "value": "Touch"
+  },
+  "category_touch_and_gestures": {
+    "value": "Touch and Gestures"
+  },
+  "category_typography": {
+    "value": "Typography"
+  },
+  "category_user_control_and_freedom": {
+    "value": "User Control and Freedom"
+  },
+  "category_video": {
+    "value": "Video"
+  },
+  "category_viewport_adaptation": {
+    "value": "Viewport Adaptation"
+  },
+  "category_visibility_of_system_status": {
+    "value": "Visibility of System Status"
+  },
   "change_filters": {
     "value": "Change filters"
   },
