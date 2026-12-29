@@ -3073,6 +3073,12 @@
   "pdf_not_available": {
     "value": "N/A"
   },
+  "pdf_not_directly_fetchable": {
+    "value": "Not directly fetchable"
+  },
+  "pdf_not_directly_fetchable_message": {
+    "value": "The link indicates a PDF file, but it does not return PDF content directly (HTTP %0, Content-Type: %1). The file may require interaction with the page to download."
+  },
   "pdf_page_count": {
     "value": "Page count"
   },
@@ -3949,8 +3955,14 @@
   "total_pdfs_audited": {
     "value": "Total PDFs audited: %0"
   },
+  "total_pdfs_audited_with_not_directly_fetchable": {
+    "value": "Total PDFs audited: %0. Detected but not directly fetchable: %1"
+  },
   "total_pdfs_audited_with_unreachable": {
     "value": "Total PDFs audited: %0. Unreachable PDFs: %1"
+  },
+  "total_pdfs_audited_with_unreachable_and_not_directly_fetchable": {
+    "value": "Total PDFs audited: %0. Unreachable PDFs: %1. Detected but not directly fetchable: %2"
   },
   "unable_to_copy_content_to_the_clipboard": {
     "value": "Unable to copy content to the clipboard."
