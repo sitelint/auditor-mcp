@@ -5,7 +5,7 @@ import { injectAndRunAudit } from '../puppeteer/injector.js';
 import { formatAuditReport } from '../transforms/report-format.js';
 import { storeReport } from '../resources/report-store.js';
 import { withPage, BrowserLaunchError } from '../puppeteer/pool.js';
-import { filterFields } from './filter-schema.js';
+import { filterFields, privacyFields } from './filter-schema.js';
 
 export function registerAuditUrlTool(server: McpServer, config: IAuditorMcpConfig): void {
   server.registerTool(
@@ -16,16 +16,21 @@ export function registerAuditUrlTool(server: McpServer, config: IAuditorMcpConfi
         url: z.string().url(),
         waitUntil: z.enum(['load', 'domcontentloaded', 'networkidle0', 'networkidle2']).optional().default('networkidle2'),
         ...filterFields,
+        ...privacyFields,
       }),
     },
-    async ({ url, waitUntil, standards, auditTypes, wcagLevels, wcagVersions, wcagCriteria }) => {
+    async ({ url, waitUntil, standards, auditTypes, wcagLevels, wcagVersions, wcagCriteria, anonymizeReport, includeEnvironmentData }) => {
       try {
         return await withPage(config, async (page) => {
           const result = await injectAndRunAudit(
             page,
             config,
             url,
-            { waitUntil: waitUntil as 'load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' },
+            {
+              waitUntil: waitUntil as 'load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2',
+              anonymizeReport,
+              includeEnvironmentData,
+            },
             { standards, auditTypes, wcagLevels, wcagVersions, wcagCriteria }
           );
 

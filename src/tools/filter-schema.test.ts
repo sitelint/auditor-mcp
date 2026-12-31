@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildAuditorConfig } from './filter-schema.js';
+import { buildAuditorConfig, privacyFields } from './filter-schema.js';
 import type { IAuditFilterOptions } from '../puppeteer/injector.js';
 
 describe('buildAuditorConfig', () => {
@@ -42,6 +42,34 @@ describe('buildAuditorConfig', () => {
       wcagVersions: ['2.1', '2.2'],
       wcagCriteria: ['1.1.1', '1.4.3'],
     });
+  });
+
+  it('includes privacy options when provided', () => {
+    const anonymizeReportEnabled: boolean = true;
+    const includeEnvironmentDataDisabled: boolean = false;
+
+    const privacyOptions = {
+      anonymizeReport: anonymizeReportEnabled,
+      includeEnvironmentData: includeEnvironmentDataDisabled,
+    };
+
+    expect(buildAuditorConfig(undefined, privacyOptions)).toEqual({
+      asyncRunner: false,
+      anonymizeReport: true,
+      includeEnvironmentData: false,
+    });
+  });
+
+  it('omits privacy options when not provided', () => {
+    expect(buildAuditorConfig({ standards: ['wcag'] })).toEqual({
+      asyncRunner: false,
+      standards: ['wcag'],
+    });
+  });
+
+  it('defaults anonymizeReport to false and includeEnvironmentData to true', () => {
+    expect(privacyFields.anonymizeReport.parse(undefined)).toBe(false);
+    expect(privacyFields.includeEnvironmentData.parse(undefined)).toBe(true);
   });
 
   it('ignores empty arrays', () => {

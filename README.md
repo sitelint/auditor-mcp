@@ -28,15 +28,19 @@ Audit a live URL.
   "auditTypes": ["accessibility"],
   "wcagLevels": ["A", "AA"],
   "wcagVersions": ["2.2"],
-  "wcagCriteria": []
+  "wcagCriteria": [],
+  "anonymizeReport": false,
+  "includeEnvironmentData": true
 }
 ```
+
+`anonymizeReport` (default `false`) and `includeEnvironmentData` (default `true`) are optional on every audit/capture tool — see [Anonymization and environment data](#anonymization-and-environment-data).
 
 ### `audit_html`
 
 Audit raw HTML without fetching a URL. Defaults to `waitUntil: "load"` so image-based rules (e.g. oversized images, size calculations) see fully loaded assets. A `timeout` guards against hanging external resources — if the `load` event never fires, the audit aborts with a clear error instead of hanging. Pass `waitUntil: "domcontentloaded"` to skip slow assets entirely.
 
-All filter parameters are **required** — pass empty arrays to skip a filter.
+All filter parameters are **required** — pass empty arrays to skip a filter. The privacy parameters (`anonymizeReport`, `includeEnvironmentData`) are optional.
 
 WCAG audit:
 
@@ -84,11 +88,13 @@ Check a single WCAG criterion against a URL.
 ```json
 {
   "url": "https://example.com",
-  "criterion": "1.1.1"
+  "criterion": "1.1.1",
+  "anonymizeReport": false,
+  "includeEnvironmentData": true
 }
 ```
 
-Returns `pass`/`fail` with violation count.
+Returns `pass`/`fail` with violation count. The privacy parameters are optional and work as on the other audit tools.
 
 ## Filter parameters
 
@@ -103,6 +109,43 @@ Filters are ANDed — a rule must match every provided filter to run. On `audit_
 | `wcagCriteria` | WCAG criterion numbers | `["1.1.1", "1.4.3"]` |
 
 Omit a parameter (or pass empty array) to skip that filter.
+
+## Anonymization and environment data
+
+Every audit tool (`audit_url`, `audit_html`, `check_wcag_criterion`) and `capture_page_issues` accepts two optional privacy parameters that map directly onto the auditor's own configuration:
+
+| Parameter | Default | Effect |
+| --- | --- | --- |
+| `anonymizeReport` | `false` | Remove page content in the browser before any result is returned/stored |
+| `includeEnvironmentData` | `true` | Include technical environment diagnostics; set `false` to exclude them |
+
+With `anonymizeReport: true`:
+
+- the page URL is replaced with the `[anonymized]` sentinel and the page title with a hash derived from it;
+- title/referrer text, meta description/robots, Open Graph items, structured data, heading text, inventory URLs and debug output are removed;
+- failing-element HTML is reduced to its tag name and CSS selector/JS path/XPath to index-based skeletons (tag names and child positions only — no ids, classes, attribute values or text predicates), so an element can still be located by position;
+- message parameters are blanked except allowlisted technical values (numbers/counts, tag and attribute names, colors, language values), and contrast data is kept while console/performance-API details are dropped;
+- runtime issues are sent/stored without messages, stack traces, source locations, network/resource URLs, console tail or user-event log, with regenerated dedupe keys; session-replay recording is disabled entirely and Web Vitals are not collected.
+
+Environment diagnostics (User-Agent and high-entropy client hints, language, character set, hardware concurrency, touch support, OS CPU, media-query features, screen/viewport info — plus `userAgent`/`viewport` in issue context) are **retained by default** even in anonymized mode, for configuration statistics. Set `includeEnvironmentData: false` to exclude them as well; combined with `anonymizeReport: true` that is the strict data-minimization profile. The environment toggle also works independently of anonymization.
+
+Note that anonymization here is page-content minimization, not a guarantee that every remaining field is anonymous: technical identifiers, diagnostic-field combinations and timestamps can still support correlation in a particular deployment.
+
+### Auditor options exposed by this server
+
+The server configures the vendored auditor bundle per tool call:
+
+| Auditor option | MCP exposure | Default |
+| --- | --- | --- |
+| `asyncRunner` | fixed `false` (single-shot snapshot) | `false` |
+| `standards`, `auditTypes`, `wcagLevels`, `wcagVersions`, `wcagCriteria` | filter parameters (see above) | all rules |
+| `anonymizeReport` | privacy parameter on audit/capture tools | `false` |
+| `includeEnvironmentData` | privacy parameter on audit/capture tools | `true` |
+| `collectIssues`, `issuesTransport: 'local'` | fixed for `capture_page_issues` | enabled/local |
+| `issueCollectors` (`browserReports`, `consoleErrors`, `consoleWarnings`, `jsErrors`, `network`, `pageLoad`, `resources`, `userEvents`) | `collectors` object on `capture_page_issues` | all enabled |
+| `webmcp` | not set by this server (in-page only, when a site embeds the auditor) | `false` |
+
+Options not listed (e.g. sidebar UI, DOM-change watching, feedback/screenshot uploads, manual exports) belong to the embedded-auditor experience and are not used by this server's snapshot audits — see *Limitations vs. embedded auditor* below.
 
 ## Runtime issues (errors, network failures, console errors)
 

@@ -5,6 +5,7 @@ import { injectAndRunAudit } from '../puppeteer/injector.js';
 import { formatAuditReport } from '../transforms/report-format.js';
 import { storeReport } from '../resources/report-store.js';
 import { withPage, BrowserLaunchError } from '../puppeteer/pool.js';
+import { privacyFields } from './filter-schema.js';
 
 export function registerCheckCriterionTool(server: McpServer, config: IAuditorMcpConfig): void {
   server.registerTool(
@@ -15,16 +16,17 @@ export function registerCheckCriterionTool(server: McpServer, config: IAuditorMc
         url: z.string().url(),
         criterion: z.string().regex(/^\d+\.\d+\.\d+$/, 'Must be WCAG criterion number, e.g. 1.1.1, 1.4.3'),
         level: z.enum(['A', 'AA', 'AAA']).optional().default('AA'),
+        ...privacyFields,
       }),
     },
-    async ({ url, criterion, level }) => {
+    async ({ url, criterion, level, anonymizeReport, includeEnvironmentData }) => {
       try {
         return await withPage(config, async (page) => {
           const result = await injectAndRunAudit(
             page,
             config,
             url,
-            { waitUntil: 'networkidle2' },
+            { waitUntil: 'networkidle2', anonymizeReport, includeEnvironmentData },
             {
               standards: ['wcag'],
               wcagLevels: [level],

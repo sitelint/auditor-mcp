@@ -5,7 +5,7 @@ import { withPage, BrowserLaunchError } from '../puppeteer/pool.js';
 import { loadAuditorBundle } from '../puppeteer/bundle.js';
 import { formatAuditReport } from '../transforms/report-format.js';
 import { storeReport } from '../resources/report-store.js';
-import { buildAuditorConfig } from './filter-schema.js';
+import { buildAuditorConfig, privacyFields } from './filter-schema.js';
 
 export function registerAuditHtmlTool(server: McpServer, config: IAuditorMcpConfig): void {
   server.registerTool(
@@ -20,9 +20,10 @@ export function registerAuditHtmlTool(server: McpServer, config: IAuditorMcpConf
         wcagLevels: z.array(z.enum(['A', 'AA', 'AAA', 'best_practices'])),
         wcagVersions: z.array(z.enum(['2.0', '2.1', '2.2'])),
         wcagCriteria: z.array(z.string().regex(/^\d+\.\d+\.\d+$/)),
+        ...privacyFields,
       }),
     },
-    async ({ html, standards, auditTypes, wcagLevels, wcagVersions, wcagCriteria, waitUntil }) => {
+    async ({ html, standards, auditTypes, wcagLevels, wcagVersions, wcagCriteria, waitUntil, anonymizeReport, includeEnvironmentData }) => {
       try {
         return await withPage(config, async (page) => {
           await page.setBypassCSP(true);
@@ -32,7 +33,10 @@ export function registerAuditHtmlTool(server: McpServer, config: IAuditorMcpConf
 
           await page.addScriptTag({ content: bundle });
 
-          const auditorConfig = buildAuditorConfig({ standards, auditTypes, wcagLevels, wcagVersions, wcagCriteria });
+          const auditorConfig = buildAuditorConfig(
+            { standards, auditTypes, wcagLevels, wcagVersions, wcagCriteria },
+            { anonymizeReport, includeEnvironmentData }
+          );
 
           const result = await page.evaluate(async (cfg: Record<string, unknown>) => {
             try {

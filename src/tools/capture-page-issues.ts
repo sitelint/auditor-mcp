@@ -3,6 +3,7 @@ import * as z from 'zod/v4';
 import type { IAuditorMcpConfig } from '../config.js';
 import { withPage } from '../puppeteer/pool.js';
 import { loadAuditorBundle } from '../puppeteer/bundle.js';
+import { privacyFields } from './filter-schema.js';
 
 const COLLECTOR_KEYS = [
   'browserReports',
@@ -36,9 +37,10 @@ export function registerCapturePageIssuesTool(server: McpServer, config: IAudito
           })
           .optional()
           .describe('Which issue collectors to enable. If omitted, all collectors are enabled.'),
+        ...privacyFields,
       }),
     },
-    async ({ url, waitMs = 5000, collectors }) => {
+    async ({ url, waitMs = 5000, collectors, anonymizeReport, includeEnvironmentData }) => {
       try {
         return await withPage(config, async (page) => {
           await page.setBypassCSP(true);
@@ -66,6 +68,14 @@ export function registerCapturePageIssuesTool(server: McpServer, config: IAudito
             issuesTransport: 'local',
             issueCollectors,
           };
+
+          if (typeof anonymizeReport === 'boolean') {
+            auditorConfig.anonymizeReport = anonymizeReport;
+          }
+
+          if (typeof includeEnvironmentData === 'boolean') {
+            auditorConfig.includeEnvironmentData = includeEnvironmentData;
+          }
 
           try {
             await page.evaluate(async (cfg: Record<string, unknown>) => {

@@ -3,7 +3,14 @@ import { loadAuditorBundle } from './bundle.js';
 import type { IAuditorMcpConfig } from '../config.js';
 
 export interface IAuditOptions {
+  anonymizeReport?: boolean;
+  includeEnvironmentData?: boolean;
   waitUntil?: 'load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2';
+}
+
+export interface IAuditPrivacyOptions {
+  anonymizeReport?: boolean;
+  includeEnvironmentData?: boolean;
 }
 
 export interface IAuditFilterOptions {
@@ -59,6 +66,14 @@ export async function injectAndRunAudit(
   }
 
   const auditorConfig: Record<string, unknown> = { asyncRunner: false };
+
+  if (typeof options.anonymizeReport === 'boolean') {
+    auditorConfig.anonymizeReport = options.anonymizeReport;
+  }
+
+  if (typeof options.includeEnvironmentData === 'boolean') {
+    auditorConfig.includeEnvironmentData = options.includeEnvironmentData;
+  }
 
   if (filters !== undefined) {
     if (Array.isArray(filters.standards) && filters.standards.length > 0) {

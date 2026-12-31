@@ -1,5 +1,5 @@
 import * as z from 'zod/v4';
-import type { IAuditFilterOptions } from '../puppeteer/injector.js';
+import type { IAuditFilterOptions, IAuditPrivacyOptions } from '../puppeteer/injector.js';
 
 export const filterFields = {
   standards: z.array(z.enum(['wcag', 'sitelint'])).optional(),
@@ -9,8 +9,36 @@ export const filterFields = {
   wcagCriteria: z.array(z.string().regex(/^\d+\.\d+\.\d+$/)).optional(),
 };
 
-export function buildAuditorConfig(filters?: IAuditFilterOptions): Record<string, unknown> {
+export const privacyFields = {
+  anonymizeReport: z
+    .boolean()
+    .optional()
+    .default(false)
+    .describe(
+      'Remove page content before it leaves the browser: URL becomes [anonymized], the title is hashed, meta/heading/element content is removed, locators become index-based skeletons, runtime issues are sanitized, session replay is disabled and Web Vitals are suppressed.'
+    ),
+  includeEnvironmentData: z
+    .boolean()
+    .optional()
+    .default(true)
+    .describe(
+      'Include technical environment diagnostics (User-Agent and client hints, language, viewport and screen size). Turn off together with anonymizeReport for the strongest data minimization; defaults to true.'
+    ),
+};
+
+export function buildAuditorConfig(
+  filters?: IAuditFilterOptions,
+  privacyOptions?: IAuditPrivacyOptions
+): Record<string, unknown> {
   const config: Record<string, unknown> = { asyncRunner: false };
+
+  if (typeof privacyOptions?.anonymizeReport === 'boolean') {
+    config.anonymizeReport = privacyOptions.anonymizeReport;
+  }
+
+  if (typeof privacyOptions?.includeEnvironmentData === 'boolean') {
+    config.includeEnvironmentData = privacyOptions.includeEnvironmentData;
+  }
 
   if (filters === undefined) {
     return config;
