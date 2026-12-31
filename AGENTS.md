@@ -4,10 +4,10 @@
 
 SiteLint MCP server for the SiteLint Auditor engine - WCAG and SiteLint Best Practices audits for accessibility, SEO, performance, and security via LLM agents. TypeScript, ESM (`"type": "module"`), builds to `dist/` with `tsc`. Distributed via npm (`@sitelint/auditor-mcp`); uses Puppeteer to drive Chrome/Chromium. MCP registry metadata lives in `server.json` (releases sync its version to `package.json` via `scripts/sync-server-json-version.js`). Agent plugins live in the repo root (Claude Code + Codex) with marketplace manifests at `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json`; the sync script also keeps plugin versions in step with `package.json`.
 
-## Code style notes (supplementing ESLint)
+## Code style notes (supplementing oxlint)
 
-- **`no-process-env`** is an error – don't use `process.env`.
-- **Prettier** is configured for formatting but the repo does not have a `format` script – run `eslint --fix` instead.
+- **`no-process-env`** is an error – don't use `process.env` (config is read via CLI flags, environment variables and the JSON config file).
+- **Linting** is oxlint (`npm run lint`); run `npx oxlint --fix` to auto-fix fixable findings. ESLint has been fully replaced by oxlint — do not reintroduce ESLint configs or dependencies.
 - **No lockfile** – `package-lock=false` in `.npmrc`. Exact versions (`save-exact=true`).
 
 ## Code style additional rules
@@ -51,7 +51,7 @@ SiteLint MCP server for the SiteLint Auditor engine - WCAG and SiteLint Best Pra
 32. **Avoid long anonymous functions in `new Promise`** – when creating a new Promise, keep the executor function short (2-3 lines max). If the logic is longer, extract it to a named `const` function. This improves readability and reusability.
 33. **Use `addEventListener` instead of on-event properties** – avoid assigning event handlers directly to DOM element properties like `img.onload`, `button.onclick`, or `window.onload`. Use `addEventListener` instead. This allows multiple listeners, better cleanup, and avoids accidental overrides.
 34. **Use `{ once: true }` for one-time event listeners** – when an event listener is intended to run only once (e.g., `load`, `error`, `click` for a one‑time action), always pass the `{ once: true }` option. This automatically removes the listener after execution, preventing memory leaks and unintended multiple calls.
-35. **Interfaces** prefixed with `I` (e.g., `IAuditorReport`). Enforced by `@typescript-eslint/naming-convention`.
+35. **Interfaces** prefixed with `I` (e.g., `IAuditorReport`).
 36. **No implicit coercion with `!` on non‑booleans** – do not use the logical NOT operator (`!`) to coerce a non‑boolean value to a boolean (e.g., `if (!obj)`, `!!value`). Instead, use explicit type‑specific checks that validate the expected shape or type of the data. For example, use `typeof value === 'object' && value !== null` for objects, `Array.isArray(value)` for arrays, `value !== null && value !== undefined` for optional values, etc. The `!` operator is allowed only when the operand is already a boolean (e.g., toggling a flag: `flag = !flag`).
 
 ## Git & PRs
